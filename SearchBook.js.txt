@@ -1,0 +1,39 @@
+const fs = require("fs");
+
+// Load BookDB
+const books = JSON.parse(
+  fs.readFileSync("book_db_main.json", "utf8")
+);
+
+function searchBooks(query) {
+
+  query = query.toLowerCase();
+
+  return books.filter(book => {
+
+    const title =
+      (book.Book_Name || "")
+        .toLowerCase();
+
+    const author =
+      (book.Author || "")
+        .toLowerCase();
+
+    const summary =
+      (book.Summary || "")
+        .toLowerCase();
+
+    return (
+      title.includes(query) ||
+      author.includes(query) ||
+      summary.includes(query)
+    );
+
+  }).slice(0, 10);
+
+}
+
+// TEST
+let results = searchBooks("hunger games");
+
+console.log(JSON.stringify(results, null, 2));

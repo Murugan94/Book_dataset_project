@@ -1,0 +1,12 @@
+{
+    "Pride and Prejudice": {
+        "Author": "Jane Austen",
+        "Genres": [
+            "Romance",
+            "Classic"
+        ],
+        "Description": "...",
+        "ISBN": "...",
+        "Source": "Kaggle Books Dataset"
+    }
+}
